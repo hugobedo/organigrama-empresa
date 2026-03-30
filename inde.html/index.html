@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Organigrama Interactivo - LimpiamaxPro</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-15px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes scaleIn {
+            from { opacity: 0; transform: scale(0.9); }
+            to { opacity: 1; transform: scale(1); }
+        }
+        .animate-fadeIn { animation: fadeIn 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+        .animate-scaleIn { animation: scaleIn 0.3s cubic-bezier(0.34, 1.56, 0.64, 1) forwards; }
+        
+        .dept-card { transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); }
+        .dept-card:hover { transform: translateY(-5px); }
+        
+        .modal-overlay {
+            background: rgba(15, 23, 42, 0.6);
+            backdrop-filter: blur(8px);
+        }
+
+        .hidden-content { display: none; }
+        .show-content { display: block; }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased">
+
+    <div class="min-h-screen p-4 md:p-8">
+        <!-- Header -->
+        <header class="max-w-6xl mx-auto text-center mb-12 flex flex-col items-center">
+            
+            <!-- Contenedor de Logo Ampliado -->
+            <div class="w-full max-w-md mb-6">
+                <div id="logo-container" class="aspect-[2/1] bg-white rounded-3xl shadow-sm border-2 border-dashed border-slate-300 flex items-center justify-center overflow-hidden transition-all hover:border-blue-400 hover:shadow-md">
+                    <!-- El script insertará el logo aquí -->
+                    <div class="text-center px-8 flex flex-col items-center gap-3">
+                        <div class="bg-slate-50 p-4 rounded-full">
+                            <svg class="w-10 h-10 text-slate-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
+                        </div>
+                        <div>
+                            <p class="text-sm font-black text-slate-500 uppercase tracking-widest">Logo Principal</p>
+                            <p class="text-[10px] text-slate-400 mt-1 leading-tight">
+                                Configura tu usuario de GitHub en el script <br/>
+                                y sube tu imagen como <span class="font-bold text-slate-600 underline">logo.png</span>
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Eslogan -->
+            <div class="space-y-2">
+                <p class="text-blue-600 font-semibold italic text-lg">Excelencia en cada rincón</p>
+                <div class="h-1 w-20 bg-blue-200 mx-auto rounded-full"></div>
+                <p class="text-slate-500 uppercase text-xs tracking-[0.2em] font-black pt-2">Estructura Organizacional</p>
+            </div>
+        </header>
+
+        <!-- Mapa Organizacional -->
+        <div class="max-w-6xl mx-auto flex flex-col items-center">
+            
+            <!-- Nivel 1: Dirección -->
+            <div class="relative mb-16">
+                <div class="bg-blue-900 text-white p-6 rounded-xl shadow-xl border-4 border-blue-800 w-72 text-center transform transition hover:scale-105">
+                    <div class="flex justify-center mb-3">
+                        <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"></path></svg>
+                    </div>
+                    <h2 class="text-xl font-bold uppercase tracking-tight">Dirección General</h2>
+                    <p class="text-blue-200 text-sm mt-2 font-medium">Liderazgo estratégico y visión de crecimiento.</p>
+                </div>
+                <div class="absolute left-1/2 -bottom-16 w-1 h-16 bg-slate-300 -translate-x-1/2"></div>
+            </div>
+
+            <!-- Línea Horizontal (Desktop) -->
+            <div class="relative w-full mb-16 hidden md:block">
+                <div class="absolute top-0 left-0 right-0 h-1 bg-slate-300 mx-auto w-4/5 rounded-full"></div>
+            </div>
+
+            <!-- Nivel 2: Áreas Funcionales -->
+            <div id="departments-grid" class="grid grid-cols-1 md:grid-cols-5 gap-6 w-full items-start">
+                <!-- Los departamentos se generarán con JavaScript -->
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <footer class="mt-24 max-w-4xl mx-auto border-t-2 border-slate-100 pt-10 text-center pb-10">
+            <p class="text-slate-400 text-xs uppercase tracking-[0.3em] font-bold mb-2">Responsable del Organigrama</p>
+            <p class="text-slate-800 font-black text-2xl tracking-tight">Lic. Hugo Alberto Acebedo Cruz</p>
+        </footer>
+    </div>
+
+    <!-- Modal -->
+    <div id="modal" class="fixed inset-0 modal-overlay hidden z-50 p-4 items-center justify-center flex">
+        <div class="bg-white rounded-[2rem] shadow-2xl max-w-lg w-full overflow-hidden animate-scaleIn border border-white/20">
+            <div id="modal-header" class="p-8 text-white flex justify-between items-start relative overflow-hidden">
+                <div class="absolute top-0 right-0 w-32 h-32 bg-white/10 rounded-full -mr-16 -mt-16 blur-2xl"></div>
+                <div class="relative z-10">
+                    <h3 id="modal-title" class="text-3xl font-black uppercase tracking-tighter leading-none mb-2"></h3>
+                    <p class="opacity-80 font-medium text-sm">Protocolos y Funciones Estratégicas</p>
+                </div>
+                <button onclick="closeModal()" class="bg-white/20 hover:bg-white/30 rounded-full p-2 transition relative z-10">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+                </button>
+            </div>
+            <div class="p-8">
+                <ul id="modal-list" class="space-y-5"></ul>
+                <button onclick="closeModal()" class="w-full mt-10 py-4 bg-slate-900 hover:bg-blue-600 text-white font-black uppercase tracking-widest text-xs rounded-2xl transition-all shadow-lg">
+                    Finalizar Lectura
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        /**
+         * CONFIGURACIÓN DE GITHUB:
+         * Reemplaza estos valores para que el logo cargue automáticamente.
+         */
+        const githubUser = "TU_USUARIO";
+        const githubRepo = "TU_REPOSITORIO";
+        const logoUrl = `https://raw.githubusercontent.com/${githubUser}/${githubRepo}/main/logo.png`;
+
+        // Datos de la organización
+        const departments = [
+            {
+                id: 'adm',
+                name: "Administración y Finanzas",
+                role: "Gerencia Táctica",
+                color: "bg-blue-600",
+                puestos: ["Contabilidad", "Compras", "Finanzas"],
+                funciones: ["Gestión de Presupuestos: Planificación anual.", "Control de Cobranza: Seguimiento industrial.", "Pago a Proveedores: Negociación.", "Contabilidad General: Registro fiscal.", "Análisis de Costos: Rentabilidad."]
+            },
+            {
+                id: 'ope',
+                name: "Operaciones y Logística",
+                role: "Gerencia Táctica",
+                color: "bg-cyan-600",
+                puestos: ["Supervisores", "Logística"],
+                funciones: ["Programación de Rutas: Diseño de calendarios.", "Inventario: Control de químicos.", "Mantenimiento: Cuidado de equipo.", "Despliegue: Asignación de cuadrillas.", "Emergencias: Respuesta rápida."]
+            },
+            {
+                id: 'tal',
+                name: "Talento Humano",
+                role: "Gerencia Táctica",
+                color: "bg-indigo-600",
+                puestos: ["Capacitación", "Reclutamiento", "Nómina"],
+                funciones: ["Reclutamiento: Selección de confianza.", "Capacitación: Protocolos técnicos.", "Nómina: Control de asistencias.", "Cultura: Programas de motivación.", "Seguridad: Prevención de riesgos."]
+            },
+            {
+                id: 'com',
+                name: "Comercial y Ventas",
+                role: "Gerencia Táctica",
+                color: "bg-teal-600",
+                puestos: ["Ejecutivos", "Marketing"],
+                funciones: ["Prospección: Sector salud y oficinas.", "Cotización: Propuestas por metraje.", "Relaciones Públicas: Ferias.", "Contratos: Formalización legal.", "Marketing Digital: Captación."]
+            },
+            {
+                id: 'cal',
+                name: "Calidad y Atención",
+                role: "Gerencia Táctica",
+                color: "bg-sky-600",
+                puestos: ["Auditores", "Atención"],
+                funciones: ["Auditoría: Visitas sorpresa.", "Gestión de Quejas: Resolución PQR.", "Satisfacción: Encuestas.", "Mejora Continua: Optimización.", "Certificaciones: Trámites ISO."]
+            }
+        ];
+
+        // Cargar Logo
+        window.onload = () => {
+            const container = document.getElementById('logo-container');
+            if (githubUser !== "TU_USUARIO") {
+                const img = new Image();
+                img.src = logoUrl;
+                img.className = "w-full h-full object-contain p-6";
+                img.onload = () => { container.innerHTML = ''; container.appendChild(img); };
+                img.onerror = () => {
+                    container.innerHTML = `<div class="text-center px-8 flex flex-col items-center gap-2"><span class="text-red-400 font-bold text-xs uppercase">Error</span><p class="text-[10px] text-slate-400">No se encontró logo.png</p></div>`;
+                };
+            }
+            renderDepartments();
+        };
+
+        function renderDepartments() {
+            const grid = document.getElementById('departments-grid');
+            departments.forEach(dept => {
+                const card = document.createElement('div');
+                card.className = "flex flex-col items-center group";
+                card.innerHTML = `
+                    <div class="md:hidden w-1 h-8 bg-slate-300"></div>
+                    <div onclick="toggleDept('${dept.id}')" class="dept-card w-full cursor-pointer bg-white rounded-2xl overflow-hidden shadow-lg">
+                        <div class="${dept.color} p-5 text-white text-center">
+                            <h3 class="font-bold text-sm uppercase tracking-tight">${dept.name}</h3>
+                        </div>
+                        <div class="p-4 bg-white">
+                            <div class="flex justify-between items-center text-slate-400 text-[10px] font-black uppercase mb-3 tracking-widest">
+                                <span>${dept.role}</span>
+                                <svg class="w-3 h-3 transition-transform" id="icon-${dept.id}" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg>
+                            </div>
+                            <div id="content-${dept.id}" class="hidden-content mt-2 space-y-2 border-t pt-4">
+                                <p class="text-[10px] text-blue-600 font-black uppercase mb-2">Puestos Clave</p>
+                                ${dept.puestos.map(p => `<div class="text-xs bg-slate-50 p-2 rounded-lg text-slate-700 font-medium flex items-center gap-2"><div class="w-1 h-1 rounded-full ${dept.color}"></div>${p}</div>`).join('')}
+                                <button onclick="openModal('${dept.id}'); event.stopPropagation();" class="w-full mt-4 py-2 bg-slate-900 text-white text-[10px] font-bold uppercase rounded-lg shadow-sm">Ver Funciones</button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        function toggleDept(id) {
+            const content = document.getElementById(`content-${id}`);
+            const icon = document.getElementById(`icon-${id}`);
+            const isHidden = content.classList.contains('hidden-content');
+            
+            document.querySelectorAll('.show-content').forEach(el => el.classList.replace('show-content', 'hidden-content'));
+            document.querySelectorAll('svg[id^="icon-"]').forEach(el => el.style.transform = 'rotate(0deg)');
+
+            if (isHidden) {
+                content.classList.replace('hidden-content', 'show-content');
+                icon.style.transform = 'rotate(180deg)';
+            }
+        }
+
+        function openModal(id) {
+            const dept = departments.find(d => d.id === id);
+            const modal = document.getElementById('modal');
+            const header = document.getElementById('modal-header');
+            
+            document.getElementById('modal-title').innerText = dept.name;
+            header.className = `${dept.color} p-8 text-white flex justify-between items-start relative overflow-hidden`;
+            
+            const list = document.getElementById('modal-list');
+            list.innerHTML = dept.funciones.map((f, i) => {
+                const [title, desc] = f.split(': ');
+                return `
+                    <li class="flex gap-4">
+                        <div class="flex-shrink-0 w-8 h-8 rounded-lg ${dept.color} bg-opacity-10 text-slate-800 flex items-center justify-center font-bold border border-slate-100">${i+1}</div>
+                        <div>
+                            <p class="font-black text-slate-900 text-xs uppercase">${title}</p>
+                            <p class="text-xs text-slate-600 leading-relaxed">${desc}</p>
+                        </div>
+                    </li>
+                `;
+            }).join('');
+            
+            modal.style.display = 'flex';
+        }
+
+        function closeModal() {
+            document.getElementById('modal').style.display = 'none';
+        }
+    </script>
+</body>
+</html>
